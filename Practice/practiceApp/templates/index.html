@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelance Studio</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #070a0f;
+            color: #e8eef5;
+            line-height: 1.6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at top, rgba(84, 101, 255, 0.18), transparent 28%),
+                        radial-gradient(circle at right, rgba(14, 203, 129, 0.1), transparent 20%),
+                        #05070c;
+            min-height: 100vh;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+            background: rgba(6, 10, 18, 0.82);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-size: 1.05rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #8fa0b5;
+        }
+
+        nav a {
+            color: #d6e0ff;
+            text-decoration: none;
+            margin-left: 1.4rem;
+            font-size: 0.95rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 10rem 1.5rem 4rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-marker {
+            width: 42px;
+            height: 1px;
+            background: linear-gradient(90deg, #5b7dfd, rgba(255,255,255,0.05));
+        }
+
+        .section-title {
+            font-size: 1rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #7f92b1;
+        }
+
+        .section-copy {
+            margin-top: 1rem;
+            max-width: 720px;
+            color: #bec9df;
+        }
+
+        .hero {
+            min-height: 72vh;
+            display: grid;
+            place-content: center;
+            padding-top: 4rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.75rem, 4vw, 4.8rem);
+            line-height: 0.96;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+            color: #f3f7ff;
+        }
+
+        .hero p {
+            max-width: 740px;
+            font-size: 1.05rem;
+            color: #b8c2da;
+            margin-bottom: 2rem;
+        }
+
+        .cta {
+            display: inline-flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .button, .button-secondary {
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 999px;
+            padding: 0.95rem 1.65rem;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .button {
+            background: #5d7cff;
+            color: #fff;
+        }
+
+        .button:hover, .button-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: #c9d6f2;
+        }
+
+        .about-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .stats {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 1rem;
+        }
+
+        .stat h3 {
+            font-size: 1.5rem;
+            color: #f5f9ff;
+        }
+
+        .stat p {
+            margin-top: 0.55rem;
+            color: #a3b2d4;
+        }
+
+        .services-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: rgba(16, 23, 38, 0.92);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 1.25rem;
+            padding: 1.75rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+            color: #f4f9ff;
+        }
+
+        .service-card p {
+            color: #a9b8d8;
+        }
+
+        .contact-card {
+            display: grid;
+            gap: 1.5rem;
+            background: rgba(4, 9, 18, 0.97);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+
+        .contact-card label {
+            color: #a7b1ce;
+            font-size: 0.92rem;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .contact-card input,
+        .contact-card textarea {
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            border-radius: 0.95rem;
+            color: #e8eff8;
+            padding: 0.95rem 1rem;
+            font-size: 0.98rem;
+        }
+
+        .contact-card textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .contact-card button {
+            align-self: start;
+            width: fit-content;
+        }
+
+        .footer {
+            padding: 2rem 0 1rem;
+            color: #7f8caa;
+            text-align: center;
+            font-size: 0.92rem;
+        }
+
+        @media (min-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1.1fr 0.9fr;
+            }
+
+            .services-list {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .nav-container {
+                padding: 1.25rem 2rem;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <span class="brand">Freelance Studio</span>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div>
+                <div class="section-header">
+                    <span class="section-marker"></span>
+                    <h2 class="section-title">Home</h2>
+                </div>
+                <h1>Build digital experiences with calm precision.</h1>
+                <p>I help brands and businesses launch powerful digital solutions through thoughtful design, polished development, and strong strategic execution.</p>
+                <div class="cta">
+                    <a class="button" href="#contact">Start a Project</a>
+                    <a class="button-secondary" href="#services">Explore Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-header">
+                <span class="section-marker"></span>
+                <h2 class="section-title">About</h2>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <h3 style="font-size:1.85rem; color:#eef4ff; margin-bottom:1rem;">Freelance expertise for mature brands.</h3>
+                    <p class="section-copy">With years of experience working across technology, consulting, and creative projects, I deliver clean digital work that feels premium without the noise. Every project is built to perform, communicate clearly, and maintain a modern edge.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>10+</h3>
+                            <p>Years freelancing with enterprise-level standards.</p>
+                        </div>
+                        <div class="stat">
+                            <h3>120+</h3>
+                            <p>Projects completed in web, branding, and digital strategy.</p>
+                        </div>
+                        <div class="stat">
+                            <h3>Reliable</h3>
+                            <p>Transparent process with consistent communication and delivery.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="contact-card" style="background: rgba(27, 34, 50, 0.95);">
+                        <p style="color:#dbe2ff; font-size:1rem; font-weight:600;">Why I work this way</p>
+                        <p style="color:#abb8d6;">A focused approach means every deliverable is thoughtful, readable, and intentionally built. I emphasize clarity, reliability, and quality at every step.</p>
+                        <ul style="list-style: none; margin-top: 1rem; color:#9fb3d8; gap:0.75rem; display:grid;">
+                            <li>Strategic planning for business outcomes</li>
+                            <li>Clean, accessible design systems</li>
+                            <li>Fast execution with strong attention to detail</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="section-header">
+                <span class="section-marker"></span>
+                <h2 class="section-title">Services</h2>
+            </div>
+            <p class="section-copy">Focused service offerings for digital growth, brand clarity, and scaled web performance.</p>
+            <div class="services-list">
+                <div class="service-card">
+                    <h3>Web Design & UX</h3>
+                    <p>Elegant visual systems and intuitive interfaces for landing pages, portfolios, and brand sites.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Web Development</h3>
+                    <p>Fast, maintainable front-end and full-stack implementation using modern frameworks and APIs.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Brand & Strategy</h3>
+                    <p>Positioning, messaging, and creative direction that strengthens your story and business goals.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="section-header">
+                <span class="section-marker"></span>
+                <h2 class="section-title">Contact</h2>
+            </div>
+            <div class="section-copy">Ready to start a project, discuss ideas, or build a production-grade website together? Reach out and I’ll respond within one business day.</div>
+            <div class="contact-card" style="margin-top:2rem;">
+                <form action="mailto:hello@freelancestudio.example" method="post" enctype="text/plain">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required>
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell me about your project"></textarea>
+
+                    <button class="button" type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Crafted for confident freelance brands • Powered by smart design and dependable execution.
+    </footer>
+</body>
+</html>
